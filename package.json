@@ -1,0 +1,22 @@
+{
+  "name": "journey-acceptance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A user journey scored by household kind and day, on a clock: an acceptance matrix harness.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "exports": { ".": "./src/index.ts", "./vitest": "./src/vitest.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && vitest run",
+    "test:accept": "vitest run --config vitest.accept.config.ts",
+    "accept:example": "node examples/subscription-onboarding/run.ts"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
